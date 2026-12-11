@@ -92,7 +92,6 @@ Full breakdown — every column, every enum, the bit registry, the index rationa
 - Nested structs share a single `id` across their table stack, matching the shared-PK design.
 - `RootStruct::insert` returns the newly assigned `i32`; `NonRootStruct::insert` expects that id to already be present on `&self`.
 - Every write takes `&mut Transaction<'_, Postgres>` — nothing writes on a bare pool connection.
-- Field access goes through `HasMedia` / `HasPrint`-style traits, delegated with [`ambassador`](https://crates.io/crates/ambassador) so composite types inherit their parents' accessors for free.
 
 ---
 
